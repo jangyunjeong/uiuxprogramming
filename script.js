@@ -160,6 +160,10 @@ const summaryQna = document.querySelector("#summary-qna");
 const sendEmailButton = document.querySelector("recording-confirm");
 const emailArea = document.querySelector("#subscribe");
 
+const navLinks = document.querySelectorAll(".main-nav a");
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav"); 
 
 const formData = {
     title:"",duration:"5", qna:false, qnaCount:"2"
@@ -173,6 +177,74 @@ function showStep(index){
 
     });    
 }
+
+function updateCurrentNav(){
+    const currentHash = window.location.hash;
+    navLinks.forEach((link) => {
+        const current = currentHash
+        ? link.getAttribute("href") === currentHash
+        :link === navLinks[0];
+
+        link.classList.toggle("is-current" , current);
+
+        if(current) {
+            link.setAttribute("aria-current","page");
+
+        }else{
+            link.removeAttribute("aria-current");
+        }
+
+    });
+}
+
+window.addEventListener("hashchange", updateCurrentNav);
+updateCurrentNav();
+
+menuToggle.addEventListener("click",() => {
+    const isOpen = mainNav.classList.toggle("is-open");
+
+    menuToggle.textContent = isOpen ? "메뉴닫기" : "메뉴열기";
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+});
+
+function renderPlans() {
+  planList.replaceChildren();
+  emptyState.hidden = plans.length !== 0;
+  planList.hidden = plans.length === 0;
+  const activeCount = plans.filter((plan) => !plan.cancelled).length;
+  planCount.textContent = String(activeCount);
+  planCount.setAttribute("aria-label", `진행 중인 계획 ${activeCount}개`);
+
+  plans.forEach((plan) => {
+    const card = document.createElement("li");
+    card.className = `plan-card${plan.cancelled ? " is-cancelled" : ""}`;
+    const top = document.createElement("div");
+    top.className = "plan-card-top";
+    top.append(createText("span", "plan-state", plan.cancelled ? "취소됨" : "저장됨"));
+    const date = new Date(plan.createdAt);
+    if (!Number.isNaN(date.getTime())) {
+      top.append(createText("time", "plan-date", new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric" }).format(date)));
+    }
+    card.append(top);
+    card.append(createText("h3", "plan-title", plan.title));
+    card.append(createText("p", "plan-meta", `${plan.duration}분 연습 · ${qnaText(plan)}`));
+    const actions = document.createElement("div");
+    actions.className = "plan-actions";
+    const openButton = createText("button", "button button-secondary", "내용 보기");
+    openButton.type = "button";
+    openButton.dataset.action = "open";
+    openButton.dataset.id = plan.id;
+    const toggleButton = createText("button", "button button-text", plan.cancelled ? "취소 되돌리기" : "계획 취소하기");
+    toggleButton.type = "button";
+    toggleButton.dataset.action = "toggle";
+    toggleButton.dataset.id = plan.id;
+    actions.append(openButton, toggleButton);
+    card.append(actions);
+    planList.append(card);
+  });
+}
+
 
 function applyStep(index){
       currentStep = index;
@@ -200,10 +272,10 @@ startButton.addEventListener("click", () => {
     recordingDialog.showModal();
 });
 
-recordingCancel.addEventListener("click", () => {
-    recordingDialog.close();
-    revokeRecordingAgreement();
-});
+// recordingCancel.addEventListener("click", () => {
+//     recordingDialog.close();
+//     revokeRecordingAgreement();
+// });
 
 recordingDialog.addEventListener("cancel",revokeRecordingAgreement);
 recordingConfirm2.addEventListener("click" ,() => {
@@ -343,9 +415,9 @@ emailSendPopup.addEventListener("click", () => {
     emailpopup.showModal();
 });
 
-emailCancel.addEventListener("click", () => {
-    feedBackDialog.close();
-});
+// emailCancel.addEventListener("click", () => {
+//     feedBackDialog.close();
+// });
 
 buttonClose.addEventListener("click", () => {
     /**전부 초기화 */
@@ -420,7 +492,7 @@ function applyValidateTitle() {
     const name = applyName.value.trim();
     const phone = applyPhone.value.trim();
     const date = applyDate.value.trim();
-    
+
     applyName.removeAttribute("aria-invalid");
     applyPhone.removeAttribute("aria-invalid");
     applyDate.removeAttribute("aria-invalid");
@@ -481,3 +553,15 @@ function qnaText() {
     }
     
 }
+
+document.querySelector("#dialog-close").addEventListener("click", () => recordingDialog.close());
+document.querySelector("#dialog-close2").addEventListener("click", () => feedBackDialog.close());
+document.addEventListener("keydown", (event) => {
+    if(event.key !== 'Escape' || !mainNav.classList.contains("is-open")) return;
+
+    mainNav.classList.remove("is-open");
+    menuToggle.textContent="메누 열기";
+    menuToggle.setAttribute("aria-explanded" ,"false");
+    menuToggle.focus();
+
+});

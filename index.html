@@ -11,6 +11,24 @@
 
 </head>
 <body>
+    <a class="skip-link" href="#top">본문 바로가기</a>
+    <header class="site-header">
+        <div class="container header-inner">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="main-nav"
+          aria-expanded="false" >메뉴열기</button>
+        <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
+            <ul>
+                <li><a href="#about">이용 방법</a></li>
+                <li><a href="#features">훈련 방법</a></li>
+                <li><a href="#event-pratcice">소식 받기</a></li>
+                <li><a href="#stops">훈련 순서</a></li>
+                <li><a href="#feedBack-section">피드백 작성</a></li>
+                <li><a href="#practice-apply">신청서 작성하기</a></li>
+            </ul>   
+        </nav>
+        <!-- <button id="theme-button" class="theme-button" type="button" aria-pressed="false">다크 모드</button> -->
+        </div>
+    </header>
     <!--
         사용자 : UI/UX를 모르는 사람
         목적 : UI/UX 훈련
@@ -19,20 +37,23 @@
     -->
     <header>
         <h1>나의 UI/UX 훈련</h1>
-        <p>여러번 훈련하며 반복적인 실습을 진행합니다</p>
+        <!-- <p>여러번 훈련하며 반복적인 실습을 진행합니다</p>
         <nav aria-label="주요 메누">
             <a href="#about">서비스 소개</a>
             <a href="#features">훈련 방법</a>
             <a href="#stops">훈련 순서</a>
             <a href="#subscribe">훈련 소식</a>
-        </nav>
+        </nav> -->
     </header>
 
-    <main>
+    <main id="top" tabindex="-1">
         <section id="about">
             <h2>서비스 소개</h2>
             <h3>안전한 환경에서 정복하는 ui/ux 훈련</h3>
-            <img src="assets/images/uiux_image.PNG" alt="uiux 이미지">
+            <figure class="uiux-image">
+                <img src="assets/images/uiux_image.PNG" alt="UI/UX에 맞는 이미지에 맞는 알록달록한 이미지" width="1920" height="1080">
+                <figcaption>UI/UX훈련 콘셉트 이미지</figcaption>
+            </figure>
             <p> 수업을 들으며 실습을 따라하고 오류가 발생하면 오류를 해결 할 수 있다.</p>
         </section>
 
@@ -107,7 +128,7 @@
                     <h3>화면 테마</h3>
                     <button id="themeButton" type="button">다크로 바꾸기</button>
                 </article>
-                <article class="event-card">
+                <article class="event-card"> 
                     <h3>수신자 정보</h3>
                     <label for="nickName">이름입력</label>
                     <input type="text" id="nickName" maxlength="10">
@@ -126,10 +147,12 @@
             </div>
         </section>
         <dialog id="recording-dialog" aria-labelledby="recording-title" aria-describedby="recording-description">
-            <h2 id="recording-title">문자/이메일 선택</h2>
+                <div class="dialog-top"><p class="eyebrow"><h2>문자/이메일 선택</h2></p><button id="dialog-close" class="icon-button" type="button" aria-label="팝업 닫기">×</button></div>
+            <!-- <h2 id="recording-title">문자/이메일 선택</h2>
+            <button id="dialog-close" class="icon-button" type="button" aria-label="닫기"></button> -->
             <p id="recording-description" aria-live="polite">문자/이메일 둘 중 하나 선택해서 받을 수 있습니다.</p>
             <div class="dialog-actions">
-                <button id="recording-cancel" type="button">돌아가기</button>
+                <!-- <button id="recording-cancel" type="button">돌아가기</button> -->
                 <button id="recording-confirm" type="button">이메일로 받기</button>
                 <button id="recording-confirm2" type="button">문자로 받기</button>
             </div>
@@ -279,7 +302,8 @@
             </form>
         </section>
         <dialog id="feedBack-dialog">
-            <h2>입력한 내용 확인</h2>
+            <div class="dialog-top"><p class="eyebrow"><h2>입력 내용 확인</h2></p><button id="dialog-close2" class="icon-button" type="button" aria-label="팝업 닫기">×</button></div>
+            <!-- <h2>입력한 내용 확인</h2> -->
             <div class="feedBackList">
                 <div><span>닉네임</span><strong id="dialog-nickName"></strong></div>
                 <div><span>기능점수</span><strong id="dialog-function"></strong></div>
@@ -287,7 +311,7 @@
             </div>
             <div class="buttonClass">
                 <button id="emailSend" type="button" class="submitButton">이메일로 보내기 </button>
-                <button id="emailCancel" type="button" class="submitButton">수정하기 </button>
+                <!-- <button id="emailCancel" type="button" class="submitButton">수정하기 </button> -->
             </div>
         </dialog>
         <dialog id="email-popup">
