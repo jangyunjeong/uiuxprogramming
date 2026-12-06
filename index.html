@@ -14,8 +14,11 @@
     <a class="skip-link" href="#top">본문 바로가기</a>
     <header class="site-header">
         <div class="container header-inner">
+        <a class="sidebar-cta" href="#practice-apply">
+            <span aria-hidden="true">+</span> 지원서 작성하기
+        </a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="main-nav"
-          aria-expanded="false" >메뉴열기</button>
+          aria-expanded="false" >메뉴열기</button> 
         <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
             <ul>
                 <li><a href="#about">이용 방법</a></li>
@@ -250,6 +253,10 @@
                 <span class="progress_apply_item">2-입력확인</span>
                 <span class="progress_apply_item">3-신청완료</span>
             </p>
+            <div class="draft-notice">
+                <p id="draft-status" role="status" aria-live="polite"></p>
+                <button id="draft-discard" class="button button-secodary" type="button" hidden>처음부터 입력하기</button>
+            </div>
             <form id="apply-form" novalidate>
                 <section class="apply-step" data-step="1">
                     <div id="ss">

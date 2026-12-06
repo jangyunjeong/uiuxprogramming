@@ -253,7 +253,8 @@ function applyStep(index){
         item.classList.toggle("is-active", i == index);
         console.log("i"+i+ "/"+index);
 
-    });    
+    });
+    //if(index ==  0) saveDraft();
 }
 const recordingDialog = document.querySelector("#recording-dialog");
 const recordingCancel = document.querySelector("#recording-cancel");/** 이메일로 받기 */
@@ -472,6 +473,7 @@ function setSubmitStatus(state, message){
     isSubmitting = state  === "loading";
     form.setAttribute("aria-busy",String(isSubmitting));
     submitButton.disabled = isSubmitting;
+    draftDiscard.disabled = isSubmitting;
     submitButton.textContent = isSubmitting ? "저장하는중" : "계획저장하기";
     submitStatus.textContent = message;
     submitStatus.classList.toggle("is-success", state === "success");
@@ -534,6 +536,8 @@ function applyValidateTitle() {
   return true;
 }
 restartApplyButton.addEventListener("click", () => {
+    clearDraft();
+    syncHardOptions();  
     applyStep(0);
     form.reset();
     applyName.removeAttribute("aria-invalid");
@@ -565,3 +569,107 @@ document.addEventListener("keydown", (event) => {
     menuToggle.focus();
 
 });
+function getFormValues(){
+    return {
+        applyName : applyName.value.trim(),
+        applyPhone : applyPhone.value.trim(),
+        applyDate : applyDate.value.trim(),
+        hardRadio : document.querySelector('input[name="hard-radio"]:checked').value,
+        applyHard : applyHard.checked
+
+    };
+}
+const draftKey = "apply-draft-v1";
+const draftStatus = document.querySelector("#draft-status");
+const draftDiscard = document.querySelector("#draft-discard");
+
+function getDraftValues(){
+    return {
+        ...getFormValues(),
+        step : currentStep
+    };
+}
+
+function hasDraftInput(draft){
+    return Boolean (draft.applyName || draft.applyPhone || draft.applyDate || draft.hardRadio);
+}
+
+function saveDraft(){
+    const draft = getDraftValues();
+    if (!hasDraftInput(draft)){
+        clearDraft();
+        return;
+    }
+    try{
+        sessionStorage.setItem(draftKey,JSON.stringify(draft));
+        const saveMessage = "작성 내용을 임시 보관했어요.";
+        if(draftStatus.textContent !== saveMessage){
+            draftStatus.textContent = saveMessage;
+
+        }
+    }catch{
+        //draftStatus.textContent = "작성한 내용을 임시 보관 하지 못했어요. 브라우저 저장 공간을 사용할 수 없습니다.";
+
+    }
+}
+
+form.addEventListener("input",saveDraft);
+form.addEventListener("change",saveDraft);
+
+function readDraft(){
+    try{
+        const draft = JSON.parse(sessionStorage.getItem(draftKey));
+        if (!draft || typeof draft.applyName !== "string"){
+            return null;
+        }
+        return draft;
+    }catch{
+        return null;
+    }
+}
+
+function restoreDraft(){
+    const draft = readDraft();
+    if(!draft) return;
+
+    applyName.value = draft.applyName;
+    applyPhone.value = draft.applyPhone;
+    applyDate.value = draft.applyDate;
+    applyHard.checked = draft.applyHard === true;
+    const hardRadio = ["상", "중", "하"]
+        .includes(draft.hardRadio)
+        ? draft.hardRadio : "하";
+        form.elements.namedItem("hard-radio").value = hardRadio;
+        syncHardOptions();
+
+        const validStep = Number.isInteger(draft.step)
+        let step = draft.step;
+        // && draft.step >= 1 && draft.step <= 3
+        // const step = validStep && titleInput.value.trim().length >=2 ? draft.step : 1;
+
+        
+        applyStep(draft.step);
+        draftStatus.textContent=`작성 내용을 불러왔어요. 이어서 작성 가능 합니다.`;
+        draftDiscard.hidden = false;
+
+}
+restoreDraft();
+
+function clearDraft(){
+    try{sessionStorage.removeItem("draftKey");}
+    catch{ }
+    draftDiscard.hidden = true;
+    draftStatus.textContent = "";
+}
+
+draftDiscard.addEventListener("click", ()=>{
+    if(isSubmitting) return;
+    clearDraft();
+    form.reset();
+    syncHardOptions();
+    applyError.textContent = "";
+    applyName.removeAttribute("aria-invalid");
+    applyStep(0);
+    draftStatus.textContent = "처음부터 입력할 수 있어요";
+
+})
