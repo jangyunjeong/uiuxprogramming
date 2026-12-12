@@ -245,7 +245,7 @@ function renderPlans() {
   });
 }
 
-
+const draftNotice = document.querySelector(".draft-notice");
 function applyStep(index){
       currentStep = index;
     applySteps.forEach((step,i) => {step.hidden = i !== index;});
@@ -254,6 +254,12 @@ function applyStep(index){
         console.log("i"+i+ "/"+index);
 
     });
+    if(index != 0){
+        draftNotice.hidden = true;
+    }else{
+        draftNotice.hidden = false;
+    }
+
     //if(index ==  0) saveDraft();
 }
 const recordingDialog = document.querySelector("#recording-dialog");
@@ -513,7 +519,7 @@ function applyValidateTitle() {
         return false;
     }
     if(phone.length < 11){
-        applyError.textContent = "핸드폰번호 형식에 맞게 압력해주세요";
+        applyError.textContent = "핸드폰번호는 -을 제외한 숫자만 가능합니다.";
         applyPhone.focus();
         applyPhone.setAttribute("aria-invalid", "true");
         return false;
@@ -671,5 +677,7 @@ draftDiscard.addEventListener("click", ()=>{
     applyName.removeAttribute("aria-invalid");
     applyStep(0);
     draftStatus.textContent = "처음부터 입력할 수 있어요";
+    applyName.focus();
 
-})
+});
+
