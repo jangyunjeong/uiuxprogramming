@@ -138,7 +138,10 @@ const titleNext = document.querySelector("#title-next");
 const applyName = document.querySelector("#apply-name");
 const applyPhone = document.querySelector("#apply-phone");
 const applyDate = document.querySelector("#apply-date");
-const applyError = document.querySelector("#apply-error");
+const applyError = document.querySelectorAll(".apply-error-message");
+const applyNameError = document.querySelector("#applyName-error");
+const applyPhoneError = document.querySelector("#applyPhone-error");
+const applyDateError = document.querySelector("#applyDate-error");
 const applyNext = document.querySelector("#apply-next");
 const summaryName = document.querySelector("#summary-name");
 const summaryPhone = document.querySelector("#summary-phone");
@@ -496,51 +499,116 @@ form.addEventListener("submit", (event) => {
   },800);
 });
 
-function applyValidateTitle() {
+
+applyName.addEventListener("keydown",(event) => {
     const name = applyName.value.trim();
-    const phone = applyPhone.value.trim();
-    const date = applyDate.value.trim();
-
     applyName.removeAttribute("aria-invalid");
-    applyPhone.removeAttribute("aria-invalid");
-    applyDate.removeAttribute("aria-invalid");
-
     if (name == ""){
-        applyError.textContent = "이름을 입력해주세요";
+        applyNameError.textContent = "이름을 입력해주세요";
         applyName.focus();
         applyName.setAttribute("aria-invalid", "true");
         return false;
     }
+    if (name.length < 3){
+        applyNameError.textContent = "이름을 3글자로 적어주세요";
+        applyName.focus();
+        applyName.setAttribute("aria-invalid", "true");
+        return false;
+    }
+    applyNameError.textContent = "";
+    applyName.setAttribute("aria-invalid", "false");
+    
+});
 
+applyPhone.addEventListener("keyup",(event) => {
+    const phone = applyPhone.value.trim();
+    applyPhone.removeAttribute("aria-invalid");
     if(phone == ""){
-        applyError.textContent = "핸드폰번호를 입력해주세요";
+        applyPhoneError.textContent = "핸드폰번호를 입력해주세요";
         applyPhone.focus();
         applyPhone.setAttribute("aria-invalid", "true");
         return false;
     }
     if(phone.length < 11){
-        applyError.textContent = "핸드폰번호는 -을 제외한 숫자만 가능합니다.";
+        applyPhoneError.textContent = "핸드폰번호는 -을 제외한 숫자만 가능합니다. 11자로 입력해주세요.";
         applyPhone.focus();
         applyPhone.setAttribute("aria-invalid", "true");
         return false;
     }
+    applyPhoneError.textContent = "";
+    applyPhone.setAttribute("aria-invalid", "false");
+    
+});
+
+applyDate.addEventListener("keyup", (event) => {
+    const date = applyDate.value.trim();
+    applyDate.removeAttribute("aria-invalid");
     if(date == ""){
-        applyError.textContent = "훈련일자를 입력해주세요";
+        applyDateError.textContent = "훈련일자를 입력해주세요";
         applyDate.focus();
         applyDate.setAttribute("aria-invalid", "true");
         return false;
     }
 
     if(date.length < 8){
-        applyError.textContent = "훈련일자 형식을 지켜주세요";
+        applyDateError.textContent = "훈련일자 형식을 지켜주세요 -을 제외한 숫자만 적어주세요";
+        applyDate.focus();
+        applyDate.setAttribute("aria-invalid", "true");
+        return false;
+    }
+    applyDateError.textContent = "";
+    applyDate.setAttribute("aria-invalid", "false");
+});
+
+function applyValidateTitle() {
+    const name = applyName.value.trim();
+    const phone = applyPhone.value.trim();
+    const date = applyDate.value.trim();
+
+    applyError.textContent = "";
+
+    applyName.removeAttribute("aria-invalid");
+    applyPhone.removeAttribute("aria-invalid");
+    applyDate.removeAttribute("aria-invalid");
+
+    if (name == ""){
+        applyNameError.textContent = "이름을 입력해주세요";
+        applyName.focus();
+        applyName.setAttribute("aria-invalid", "true");
+        return false;
+    }
+
+    if(phone == ""){
+        applyPhoneError.textContent = "핸드폰번호를 입력해주세요";
+        applyPhone.focus();
+        applyPhone.setAttribute("aria-invalid", "true");
+        return false;
+    }
+    if(phone.length < 11){
+        applyPhoneError.textContent = "핸드폰번호는 -을 제외한 숫자만 가능합니다.";
+        applyPhone.focus();
+        applyPhone.setAttribute("aria-invalid", "true");
+        return false;
+    }
+    if(date == ""){
+        applyDateError.textContent = "훈련일자를 입력해주세요";
         applyDate.focus();
         applyDate.setAttribute("aria-invalid", "true");
         return false;
     }
 
-    applyError.textContent = "";
+    if(date.length < 8){
+        applyDateError.textContent = "훈련일자 형식을 지켜주세요 -을 제외한 숫자만 적어주세요.";
+        applyDate.focus();
+        applyDate.setAttribute("aria-invalid", "true");
+        return false;
+    }
+
+    
   return true;
 }
+
+
 restartApplyButton.addEventListener("click", () => {
     clearDraft();
     syncHardOptions();  
@@ -575,6 +643,8 @@ document.addEventListener("keydown", (event) => {
     menuToggle.focus();
 
 });
+
+
 function getFormValues(){
     return {
         applyName : applyName.value.trim(),
@@ -666,6 +736,12 @@ function clearDraft(){
     catch{ }
     draftDiscard.hidden = true;
     draftStatus.textContent = "";
+
+    applyNameError.textContent = "";
+    applyPhoneError.textContent = "";
+    applyDateError.textContent = "";
+
+
 }
 
 draftDiscard.addEventListener("click", ()=>{
@@ -675,6 +751,8 @@ draftDiscard.addEventListener("click", ()=>{
     syncHardOptions();
     applyError.textContent = "";
     applyName.removeAttribute("aria-invalid");
+    applyPhone.removeAttribute("aria-invalid");
+    applyDate.removeAttribute("aria-invalid");
     applyStep(0);
     draftStatus.textContent = "처음부터 입력할 수 있어요";
     applyName.focus();

@@ -19,6 +19,9 @@
         </a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="main-nav"
           aria-expanded="false" >메뉴열기</button> 
+        <a class="menu-toggle" href="#practice-apply" id="applyForm">
+            <span aria-hidden="true">+</span> 지원서 작성하기
+        </a>
         <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
             <ul>
                 <li><a href="#about">이용 방법</a></li>
@@ -261,11 +264,14 @@
                 <section class="apply-step" data-step="1">
                     <div id="ss">
                         <label for="apply-name"><span class="star">*</span><strong>신청자 이름</strong></label>
-                        <input id="apply-name" type="text" placeholder=" " aria-describedby="apply-error" maxlength="3"><br>
+                        <input id="apply-name" type="text" placeholder=" " aria-describedby="apply-error" maxlength="3">
+                        <p id="applyName-error" class="apply-error-message" aria-live="polite"></p>
                         <label for="apply-phone"><span class="star">*</span><strong>핸드폰 번호</strong></label>
-                        <input id="apply-phone" type="text" placeholder=" - 없이 입력 " aria-describedby="apply-error" maxlength="11"><br>
+                        <input id="apply-phone" type="text" placeholder=" - 없이 입력 " aria-describedby="apply-error" maxlength="11">
+                        <p id="applyPhone-error" class="apply-error-message" aria-live="polite"></p>
                         <label for="apply-date"><span class="star">*</span><strong>훈련날짜</strong></label>
-                        <input id="apply-date" type="text" placeholder="YYYYMMDD " aria-describedby="apply-error" maxlength="8"><br>
+                        <input id="apply-date" type="text" placeholder="YYYYMMDD " aria-describedby="apply-error" maxlength="8">
+                        <p id="applyDate-error" class="apply-error-message" aria-live="polite"></p>
                         <div class="field practice-field">
                             <label class="check-row" for="apply-hard">
                             <input id="apply-hard" type="checkbox" name="apply-hard" value="included" aria-controls="practice-option" aria-expanded="false">
@@ -280,7 +286,7 @@
                             </fieldset>
                         </div>
                     </div>
-                        <p id="apply-error" class="apply-error-message" aria-live="polite"></p>
+                        
                         <div class="apply-actions">
                         <button id="apply-next" type="button">입력내용확인</button>
                         </div>
